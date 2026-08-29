@@ -1,5 +1,6 @@
 const express = require('express');
 const multer = require('multer');
+const rateLimit = require('express-rate-limit');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -14,6 +15,20 @@ const UmkmAutopilotAgent = require('./agent/orchestrator');
 
 function createApp() {
   const app = express();
+  const apiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many requests. Please try again later.' },
+  });
+  const demoLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many demo requests. Please try again later.' },
+  });
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: 5 * 1024 * 1024 },
@@ -30,6 +45,7 @@ function createApp() {
 
   app.use(express.json());
   app.use(express.static(path.join(__dirname, '..', 'public')));
+  app.use('/api', apiLimiter);
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -58,7 +74,7 @@ function createApp() {
     }
   });
 
-  app.post('/api/agent/demo', async (_req, res, next) => {
+  app.post('/api/agent/demo', demoLimiter, async (_req, res, next) => {
     try {
       const demoPath = path.join(__dirname, 'data', 'demo-sales-january.csv');
       const buffer = fs.readFileSync(demoPath);

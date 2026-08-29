@@ -13,7 +13,10 @@ let sessionId = null;
 
 function addMessage(role, text) {
   const line = document.createElement('p');
-  line.innerHTML = `<strong>${role}:</strong> ${text}`;
+  const roleLabel = document.createElement('strong');
+  roleLabel.textContent = `${role}: `;
+  line.appendChild(roleLabel);
+  line.append(document.createTextNode(text));
   chatLog.prepend(line);
 }
 
