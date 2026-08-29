@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMKM Autopilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>UMKM Autopilot</h1>
+      <p>Autonomous Workflow Agent untuk analisis dan otomasi bisnis UMKM</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>AI Agent Interface</h2>
+        <div id="chatLog" class="chat-log"></div>
+
+        <label for="goal">Tujuan bisnis</label>
+        <textarea id="goal" rows="3">Penjualan saya turun. Tolong cari tahu penyebabnya dan buatkan rencana tindakan.</textarea>
+
+        <label for="salesFile">Upload data penjualan (CSV/XLSX)</label>
+        <input id="salesFile" type="file" accept=".csv,.xlsx" />
+
+        <label class="checkbox-row">
+          <input id="confirmExecution" type="checkbox" />
+          Konfirmasi eksekusi aksi follow-up & marketing
+        </label>
+
+        <div class="actions">
+          <button id="runAgent">Jalankan Agent</button>
+          <button id="runDemo" class="secondary">Jalankan Demo Otomatis</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Task State & Workflow</h2>
+        <div id="statusBox" class="status">Status: idle</div>
+        <ol id="workflow" class="workflow"></ol>
+        <h3>Tool Execution History</h3>
+        <ul id="toolHistory"></ul>
+      </section>
+
+      <section class="panel metrics">
+        <h2>Business Metrics</h2>
+        <div id="metricsCards" class="metric-grid"></div>
+        <canvas id="trendChart" width="700" height="260"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>Generated Recommendations</h2>
+        <ul id="recommendations"></ul>
+        <h3>Customer Follow-up</h3>
+        <ul id="followup"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Generated Report</h2>
+        <pre id="report" class="report"></pre>
+        <h3>Uploaded Files</h3>
+        <ul id="uploadedFiles"></ul>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
