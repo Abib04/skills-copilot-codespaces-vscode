@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMKM Autopilot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>UMKM Autopilot</h1>
+      <p>AI Agent untuk analisis bisnis dan automasi tindakan UMKM.</p>
+      <button id="demo-btn">Jalankan Demo Otomatis</button>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Agent Chat</h2>
+        <div class="row">
+          <input id="message" type="text" value="Penjualan saya turun. Tolong cari tahu penyebabnya dan buatkan rencana tindakan." />
+          <button id="run-btn">Jalankan Agent</button>
+        </div>
+        <div class="row">
+          <input id="file" type="file" accept=".csv,.xlsx,.xls" />
+          <button id="upload-btn">Upload</button>
+          <span id="upload-status"></span>
+        </div>
+        <div id="chat" class="chat"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Status Workflow</h2>
+        <ol id="workflow">
+          <li>UNDERSTAND</li>
+          <li>ANALYZE</li>
+          <li>REASON</li>
+          <li>PLAN</li>
+          <li>EXECUTE</li>
+          <li>VERIFY</li>
+          <li>REPORT</li>
+        </ol>
+        <h3>Tool History</h3>
+        <ul id="tool-history"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Business Metrics</h2>
+        <div id="metrics"></div>
+        <canvas id="revenue-chart" height="120"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>Rekomendasi & Report</h2>
+        <div id="recommendations"></div>
+        <pre id="report"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
